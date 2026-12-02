@@ -1,9 +1,9 @@
 # ===================================================================
-# Script: Toggle-NetworkProfile.ps1
+# Script: NICProfiler.ps1
 # Purpose: Toggle network profile (Private/Public) for selected or all NICs via CLI menu
-# Author: [Your Name]
-# Date: 2025-04-05
-# Reference: https://support.avigilon.com/s/article/ACC-How-to-Set-Windows-based-Server-NIC-Profile-to-Private-or-Domain
+# Author: Jester [Jester@Jester.Life]
+# Date: 2026-12-02
+# Reference: https://github.com/JeSTeRFLA/NICcard-Profiler/
 # ===================================================================
 
 # Function to check if running as Admin
