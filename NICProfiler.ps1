@@ -34,6 +34,9 @@ function Show-NICList {
         return
     }
 
+    # Store count for safe use in string
+    $count = $nics.Count
+
     Write-Host "`nAvailable Network Adapters:" -ForegroundColor Green
     Write-Host "Index | Interface Alias | Current Category" -ForegroundColor Yellow
     Write-Host "----------------------------------------" -ForegroundColor Yellow
@@ -42,6 +45,9 @@ function Show-NICList {
         Write-Host "$($i,10) | $($nic.InterfaceAlias,15) | $($nic.NetworkCategory)" -ForegroundColor White
         $i++
     }
+
+    # Now we can safely use $count in prompts
+    $global:MaxIndex = $count  # Export for later use
 }
 
 # Function to get NIC by index (1-based)
@@ -70,7 +76,8 @@ do {
         "1" {
             Write-Host "`nSetting selected NIC to Private..." -ForegroundColor Green
             Show-NICList
-            $index = Read-Host "`nSelect NIC index (1 to $($Get-NetConnectionProfile | Measure-Object).Count):"
+            $maxIndex = $global:MaxIndex
+            $index = Read-Host "`nSelect NIC index (1 to $maxIndex):"
             if ($index -match '^\d+$' -and $index -ge 1) {
                 $nic = Get-NICByIndex -Index ([int]$index)
                 if ($nic) {
@@ -84,14 +91,15 @@ do {
                     Write-Host "Invalid NIC index selected." -ForegroundColor Red
                 }
             } else {
-                Write-Host "Invalid input. Please enter a valid number." -ForegroundColor Red
+                Write-Host "Invalid input. Please enter a valid number between 1 and $maxIndex." -ForegroundColor Red
             }
         }
 
         "2" {
             Write-Host "`nSetting selected NIC to Public..." -ForegroundColor Green
             Show-NICList
-            $index = Read-Host "`nSelect NIC index (1 to $($Get-NetConnectionProfile | Measure-Object).Count):"
+            $maxIndex = $global:MaxIndex
+            $index = Read-Host "`nSelect NIC index (1 to $maxIndex):"
             if ($index -match '^\d+$' -and $index -ge 1) {
                 $nic = Get-NICByIndex -Index ([int]$index)
                 if ($nic) {
@@ -105,7 +113,7 @@ do {
                     Write-Host "Invalid NIC index selected." -ForegroundColor Red
                 }
             } else {
-                Write-Host "Invalid input. Please enter a valid number." -ForegroundColor Red
+                Write-Host "Invalid input. Please enter a valid number between 1 and $maxIndex." -ForegroundColor Red
             }
         }
 
@@ -157,3 +165,4 @@ do {
     }
 
 } while ($choice -ne "5")
+
