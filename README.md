@@ -9,7 +9,7 @@
 1. Set the .ps1 file in a easy place to remember IE. C://PS/NICProfiler.PS1
 2. Run Powershell as Administrator
 3. Run this command to allow scripts on Powershell 
-``` Set-ExecutionPolicy RemoteSigned -Scope CurrentUser ```
+``` Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass ```
 
 4. Change your directory to C://YOUR_LOCATION/ScriptName.ps1
 5. Run ``` .\NICProfiler.ps1 ```
