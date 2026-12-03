@@ -34,4 +34,16 @@ Index | Interface Alias | Current Category
 Please select an option (1-5): 1
 ```
 
+## How To Run GUI Version
+Theme Preview:
+Light Mode: White background, green/blue buttons
+Dark Mode: Dark gray (#2D2D2D), light text, subtle glow
+
+How to Use:
+1. Save as NICProfiler-GUI-DarkTheme.ps1
+2. Right-click → Run with PowerShell (as Admin)
+3. Click the 🌙 Dark Mode button to toggle
+The theme will remember your choice next time!
+
+
 # WORK IN PROGRESS!!
